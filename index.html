@@ -1,903 +1,551 @@
 <!DOCTYPE html>
-<html lang="fr">
+<html lang="ar" dir="rtl">
 <head>
-  <meta charset="UTF-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=5.0, user-scalable=yes">
-  <title>Career.econcours.ma | Services Professionnels de Carrière au Maroc</title>
-  <meta name="description" content="Services professionnels de carrière au Maroc : CV optimisé, lettre de motivation, simulation d'entretien, profil LinkedIn. Démarquez-vous sur le marché de l'emploi.">
-  <meta name="keywords" content="emploi Maroc, CV professionnel, lettre de motivation, entretien d'embauche, carrière Maroc, recherche emploi, LinkedIn, conseil carrière">
-  <meta name="author" content="career.econcours.ma">
-  <meta name="robots" content="index, follow">
-  <link rel="canonical" href="https://career.econcours.ma">
-  <meta property="og:title" content="Career.econcours.ma | Services Professionnels de Carrière">
-  <meta property="og:description" content="CV optimisé, lettre de motivation, simulation d'entretien. Services premium pour votre carrière au Maroc.">
-  <meta property="og:type" content="website">
-  <meta property="og:url" content="https://career.econcours.ma">
-  <style>
-    :root {
-      --bg: #fafaf9;
-      --surface: #ffffff;
-      --border: #e7e5e2;
-      --text: #1a1a1a;
-      --text-secondary: #6b6b6b;
-      --text-muted: #9a9a9a;
-      --primary: #0d0d0d;
-      --primary-hover: #1f1f1f;
-      --accent: #c8963e;
-      --accent-hover: #b88735;
-      --accent-light: #fef9f2;
-      --success: #1a7f4b;
-      --error: #cc3333;
-      --radius-sm: 8px;
-      --radius: 12px;
-      --radius-lg: 16px;
-      --radius-xl: 20px;
-      --shadow-xs: 0 1px 2px rgba(0,0,0,0.03);
-      --shadow-sm: 0 2px 8px rgba(0,0,0,0.04);
-      --shadow-md: 0 8px 24px rgba(0,0,0,0.06);
-      --shadow-lg: 0 16px 40px rgba(0,0,0,0.08);
-      --transition: 0.3s cubic-bezier(0.4, 0, 0.2, 1);
-      --max-width: 1120px;
-    }
-
-    * { margin: 0; padding: 0; box-sizing: border-box; }
-
-    body {
-      background: var(--bg);
-      font-family: 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
-      min-height: 100vh;
-      color: var(--text);
-      -webkit-font-smoothing: antialiased;
-      line-height: 1.6;
-      display: flex;
-      flex-direction: column;
-    }
-
-    .nav {
-      background: rgba(255,255,255,0.94);
-      backdrop-filter: blur(20px);
-      border-bottom: 1px solid var(--border);
-      padding: 1rem 2rem;
-      display: flex;
-      align-items: center;
-      justify-content: space-between;
-      position: sticky;
-      top: 0;
-      z-index: 100;
-    }
-
-    .nav-brand {
-      font-weight: 700;
-      font-size: 1.15rem;
-      letter-spacing: -0.3px;
-      color: var(--primary);
-      cursor: pointer;
-      text-decoration: none;
-    }
-
-    .nav-brand .dot {
-      color: var(--accent);
-    }
-
-    .nav-cta {
-      font-size: 0.84rem;
-      font-weight: 600;
-      background: var(--primary);
-      color: #fff;
-      border: none;
-      padding: 0.55rem 1.4rem;
-      border-radius: 2rem;
-      cursor: pointer;
-      transition: var(--transition);
-    }
-
-    .nav-cta:hover {
-      background: var(--primary-hover);
-      box-shadow: var(--shadow-md);
-    }
-
-    .main-container {
-      flex: 1;
-      max-width: var(--max-width);
-      width: 100%;
-      margin: 0 auto;
-      padding: 0 1.5rem 4rem;
-    }
-
-    .page {
-      display: none;
-      animation: fadeSlide 0.45s ease;
-    }
-
-    .page.active { display: block; }
-
-    @keyframes fadeSlide {
-      from { opacity: 0; transform: translateY(14px); }
-      to { opacity: 1; transform: translateY(0); }
-    }
-
-    /* Hero */
-    .hero {
-      display: flex;
-      flex-direction: column;
-      align-items: center;
-      justify-content: center;
-      text-align: center;
-      min-height: 70vh;
-      padding: 2rem 1rem;
-    }
-
-    .hero h1 {
-      font-size: clamp(2rem, 5vw, 2.8rem);
-      font-weight: 700;
-      letter-spacing: -0.6px;
-      line-height: 1.2;
-      margin-bottom: 1rem;
-      color: var(--primary);
-    }
-
-    .hero h1 .accent {
-      color: var(--accent);
-    }
-
-    .hero p {
-      color: var(--text-secondary);
-      font-size: 1.05rem;
-      max-width: 500px;
-      margin: 0 auto 2.5rem;
-      line-height: 1.7;
-    }
-
-    .hero-cta {
-      display: inline-flex;
-      align-items: center;
-      gap: 0.5rem;
-      background: var(--primary);
-      color: #fff;
-      border: none;
-      padding: 0.9rem 2.4rem;
-      border-radius: 2.5rem;
-      font-weight: 600;
-      font-size: 1rem;
-      cursor: pointer;
-      transition: var(--transition);
-      letter-spacing: -0.2px;
-      box-shadow: 0 6px 22px rgba(13,13,13,0.2);
-    }
-
-    .hero-cta:hover {
-      background: var(--primary-hover);
-      transform: translateY(-2px);
-      box-shadow: 0 12px 30px rgba(13,13,13,0.28);
-    }
-
-    /* Services page */
-    .services-header {
-      text-align: center;
-      padding: 3rem 1rem 2rem;
-    }
-
-    .services-header h2 {
-      font-size: 1.8rem;
-      font-weight: 700;
-      color: var(--primary);
-      margin-bottom: 0.5rem;
-    }
-
-    .services-header p {
-      color: var(--text-secondary);
-      font-size: 0.95rem;
-    }
-
-    .services-grid {
-      display: grid;
-      grid-template-columns: repeat(3, 1fr);
-      gap: 1.25rem;
-      margin-bottom: 2rem;
-    }
-
-    .service-card {
-      background: var(--surface);
-      border: 1px solid var(--border);
-      border-radius: var(--radius-lg);
-      padding: 1.5rem;
-      box-shadow: var(--shadow-xs);
-      transition: var(--transition);
-      cursor: pointer;
-      display: flex;
-      flex-direction: column;
-      gap: 0.75rem;
-    }
-
-    .service-card:hover {
-      box-shadow: var(--shadow-md);
-      transform: translateY(-2px);
-      border-color: #d8d5ce;
-    }
-
-    .service-icon {
-      width: 40px; height: 40px;
-      border-radius: var(--radius-sm);
-      background: #f5f4f0;
-      display: flex;
-      align-items: center;
-      justify-content: center;
-      font-size: 1.2rem;
-    }
-
-    .service-card h3 {
-      font-size: 0.95rem;
-      font-weight: 700;
-      letter-spacing: -0.2px;
-    }
-
-    .service-card p {
-      color: var(--text-muted);
-      font-size: 0.82rem;
-      line-height: 1.45;
-      flex: 1;
-    }
-
-    .back-row {
-      text-align: center;
-      margin-top: 1.5rem;
-    }
-
-    /* Detail page */
-    .detail-header {
-      display: flex;
-      align-items: center;
-      gap: 1rem;
-      margin-bottom: 2rem;
-      padding-top: 1.5rem;
-    }
-
-    .back-btn {
-      width: 38px; height: 38px;
-      border-radius: 50%;
-      border: 1px solid var(--border);
-      background: var(--surface);
-      display: flex;
-      align-items: center;
-      justify-content: center;
-      cursor: pointer;
-      font-size: 1.1rem;
-      transition: var(--transition);
-      flex-shrink: 0;
-      color: var(--text);
-    }
-
-    .back-btn:hover { background: #f5f4f0; }
-
-    .detail-title {
-      font-size: 1.35rem;
-      font-weight: 700;
-      color: var(--primary);
-    }
-
-    .form-card {
-      background: var(--surface);
-      border: 1px solid var(--border);
-      border-radius: var(--radius-xl);
-      padding: 2rem;
-      box-shadow: var(--shadow-sm);
-      max-width: 620px;
-    }
-
-    .form-grid {
-      display: flex;
-      flex-direction: column;
-      gap: 1rem;
-    }
-
-    .form-row {
-      display: grid;
-      grid-template-columns: 1fr 1fr;
-      gap: 1rem;
-    }
-
-    .form-group {
-      display: flex;
-      flex-direction: column;
-      gap: 0.3rem;
-    }
-
-    .form-group label {
-      font-size: 0.76rem;
-      font-weight: 700;
-      text-transform: uppercase;
-      letter-spacing: 0.05em;
-      color: var(--text-secondary);
-    }
-
-    .form-group input,
-    .form-group textarea {
-      background: #fff;
-      border: 1px solid var(--border);
-      border-radius: var(--radius-sm);
-      padding: 0.7rem 0.9rem;
-      font-size: 0.9rem;
-      font-family: inherit;
-      transition: var(--transition);
-      outline: none;
-      width: 100%;
-    }
-
-    .form-group input:focus,
-    .form-group textarea:focus {
-      border-color: var(--primary);
-      box-shadow: 0 0 0 3px rgba(13,13,13,0.05);
-    }
-
-    textarea { resize: vertical; min-height: 80px; }
-
-    .form-error {
-      color: var(--error);
-      font-size: 0.82rem;
-      font-weight: 500;
-      display: none;
-    }
-
-    .form-error.visible { display: block; }
-
-    .btn {
-      display: inline-flex;
-      align-items: center;
-      justify-content: center;
-      gap: 0.4rem;
-      padding: 0.7rem 1.6rem;
-      border-radius: 2.5rem;
-      font-weight: 600;
-      font-size: 0.88rem;
-      cursor: pointer;
-      transition: var(--transition);
-      border: none;
-      letter-spacing: -0.2px;
-      font-family: inherit;
-    }
-
-    .btn-primary {
-      background: var(--primary);
-      color: #fff;
-      box-shadow: 0 4px 12px rgba(13,13,13,0.18);
-    }
-
-    .btn-primary:hover:not(:disabled) {
-      background: var(--primary-hover);
-      box-shadow: 0 8px 20px rgba(13,13,13,0.26);
-    }
-
-    .btn-primary:disabled {
-      opacity: 0.4;
-      cursor: not-allowed;
-      box-shadow: none;
-    }
-
-    .btn-outline {
-      background: var(--surface);
-      color: var(--text);
-      border: 1px solid var(--border);
-    }
-
-    .btn-outline:hover { background: #f5f4f0; }
-
-    .btn-ghost {
-      background: transparent;
-      color: var(--primary);
-      padding: 0.4rem 0.8rem;
-      font-size: 0.82rem;
-    }
-
-    .btn-ghost:hover { background: #f5f4f0; }
-
-    .btn-full { width: 100%; }
-
-    .btn-accent {
-      background: var(--accent);
-      color: #fff;
-      box-shadow: 0 4px 14px rgba(200,150,62,0.3);
-    }
-
-    .btn-accent:hover {
-      background: var(--accent-hover);
-      box-shadow: 0 8px 22px rgba(200,150,62,0.4);
-    }
-
-    .loader-box {
-      display: flex;
-      align-items: center;
-      justify-content: center;
-      gap: 0.7rem;
-      padding: 2.5rem;
-      color: var(--primary);
-      font-weight: 500;
-    }
-
-    .spinner {
-      width: 20px; height: 20px;
-      border: 2.5px solid #e0ded8;
-      border-top: 2.5px solid var(--primary);
-      border-radius: 50%;
-      animation: spin 0.65s linear infinite;
-    }
-
-    @keyframes spin { to { transform: rotate(360deg); } }
-
-    .result-card {
-      background: var(--surface);
-      border: 1px solid var(--border);
-      border-radius: var(--radius-xl);
-      padding: 1.75rem;
-      box-shadow: var(--shadow-sm);
-      margin-top: 1.75rem;
-      display: none;
-      animation: fadeSlide 0.35s ease;
-      max-width: 620px;
-    }
-
-    .result-card.visible { display: block; }
-
-    .result-badge {
-      background: #f5f4f0;
-      color: var(--primary);
-      font-weight: 700;
-      font-size: 0.76rem;
-      padding: 0.3rem 0.9rem;
-      border-radius: 2rem;
-      text-transform: uppercase;
-      letter-spacing: 0.04em;
-      display: inline-block;
-      margin-bottom: 1rem;
-    }
-
-    .result-body {
-      background: #fafaf8;
-      border: 1px solid #f0efeb;
-      border-radius: var(--radius);
-      padding: 1.25rem;
-      line-height: 1.7;
-      white-space: pre-wrap;
-      word-break: break-word;
-      font-size: 0.9rem;
-      max-height: 420px;
-      overflow-y: auto;
-    }
-
-    .result-actions {
-      display: flex;
-      gap: 0.7rem;
-      margin-top: 1.2rem;
-      flex-wrap: wrap;
-    }
-
-    .upgrade-card {
-      background: var(--accent-light);
-      border: 1px solid #e8dcc4;
-      border-radius: var(--radius-lg);
-      padding: 1.5rem;
-      margin-top: 1.5rem;
-      max-width: 620px;
-      text-align: center;
-    }
-
-    .upgrade-card h4 {
-      font-weight: 700;
-      margin-bottom: 0.5rem;
-      color: var(--primary);
-    }
-
-    .upgrade-card p {
-      color: var(--text-secondary);
-      font-size: 0.88rem;
-      margin-bottom: 1rem;
-    }
-
-    .price {
-      font-size: 1.5rem;
-      font-weight: 800;
-      color: var(--accent);
-    }
-
-    .price span {
-      font-size: 0.85rem;
-      font-weight: 500;
-      color: var(--text-secondary);
-    }
-
-    .footer {
-      text-align: center;
-      padding: 2rem 1.5rem;
-      border-top: 1px solid var(--border);
-      color: var(--text-muted);
-      font-size: 0.8rem;
-      margin-top: auto;
-    }
-
-    @media (max-width: 900px) {
-      .services-grid { grid-template-columns: 1fr 1fr; }
-    }
-
-    @media (max-width: 600px) {
-      .services-grid { grid-template-columns: 1fr; }
-      .form-row { grid-template-columns: 1fr; }
-      .form-card, .result-card { padding: 1.25rem; }
-      .nav { padding: 0.8rem 1rem; }
-      .hero { min-height: 60vh; }
-    }
-  </style>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>التحضير للمباريات | econcours.ma</title>
+<meta name="description" content="منصة التحضير لمباريات الوظيفة العمومية بالمغرب: اختبارات تدريبية بتصحيح فوري حسب الإطار والتخصص.">
+<meta property="og:title" content="التحضير للمباريات | econcours.ma">
+<meta property="og:description" content="اختبارات تدريبية بتصحيح فوري حسب الإطار والتخصص.">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='8' fill='%230b3fd1'/%3E%3Cpath d='M9 17l5 5 9-11' fill='none' stroke='white' stroke-width='3' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;600;700;800;900&display=swap" rel="stylesheet">
+<script>try{if(localStorage.getItem('theme')==='dark')document.documentElement.classList.add('dark')}catch(e){}</script>
+<style>
+:root{--bg:#fff;--ink:#0a1633;--muted:#5b6785;--line:#d9e2f5;--brand:#0b3fd1;--soft:#eef3ff;--ok:#0f9d58;--okbg:#e6f6ee;--bad:#d93025;--badbg:#fdeceb;--warn:#b45309;--warnbg:#fff4e0;
+--pat:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='80' height='80' fill='none' stroke='white' stroke-opacity='.11'%3E%3Cpath d='M20 20h40v40H20zM40 12l28 28-28 28-28-28zM0 40h12M68 40h12M40 0v12M40 68v12'/%3E%3C/svg%3E")}
+html.dark{--bg:#0b1530;--ink:#eef2ff;--muted:#9aa8cc;--line:#1f2e57;--brand:#84a6ff;--soft:#0f1b3d;--ok:#4cd08a;--okbg:#0d2a1d;--bad:#ff7b72;--badbg:#2e1316;--warn:#fbbf6a;--warnbg:#2b2110;color-scheme:dark}
+*{box-sizing:border-box;margin:0;padding:0}
+html{scroll-behavior:smooth}
+body{font-family:Cairo,Tahoma,sans-serif;background:var(--soft);color:var(--ink);line-height:1.8;transition:background .35s,color .35s;min-height:100vh}
+html.dark body{background:#070f24}
+button{font-family:inherit;cursor:pointer;color:inherit}
+a{color:inherit;text-decoration:none}
+.wrap{max-width:900px;margin:auto;padding:0 18px}
+.ic{display:inline-grid;place-items:center;flex:none}
+.ic svg{width:1em;height:1em;fill:none;stroke:currentColor;stroke-width:1.9;stroke-linecap:round;stroke-linejoin:round}
+
+/* header */
+.top{background:#06207a;color:#fff;transition:background .35s;position:relative;z-index:5}
+html.dark .top{background:#030a1c;border-bottom:1px solid var(--line)}
+.top .wrap{display:flex;align-items:center;gap:12px;min-height:62px}
+.brand{font-size:22px;font-weight:900;direction:ltr;letter-spacing:-.5px}.brand i{font-style:normal;color:#6fb1ff}
+.top nav{margin-inline-start:auto;display:flex;gap:8px;align-items:center}
+.top nav a{display:flex;align-items:center;gap:6px;font-size:14px;font-weight:700;padding:4px 14px;border:1px solid rgba(255,255,255,.3);border-radius:20px;transition:.2s}
+.top nav a:hover{background:#fff;color:#06207a}
+.iconbtn{width:38px;height:38px;border-radius:12px;border:1px solid rgba(255,255,255,.35);background:transparent;color:#fff;font-size:19px;display:grid;place-items:center;transition:.2s}
+.iconbtn:hover{background:rgba(255,255,255,.15)}
+
+/* hero */
+.hero{background:var(--pat),radial-gradient(ellipse at 15% 0,#2f7bff,transparent 55%),linear-gradient(160deg,#06207a,#0b3fd1);color:#fff;padding:40px 0 96px;transition:background .35s}
+html.dark .hero{background:var(--pat),radial-gradient(ellipse at 15% 0,#16349a,transparent 55%),linear-gradient(160deg,#020817,#0a1a4d)}
+.eyebrow{display:inline-flex;align-items:center;gap:8px;background:rgba(255,255,255,.14);border:1px solid rgba(255,255,255,.25);border-radius:30px;padding:2px 16px;font-size:13px;font-weight:800}
+.hero h1{font-size:clamp(28px,5.6vw,48px);font-weight:900;line-height:1.4;margin-top:10px}
+.hero p{opacity:.85;max-width:54ch;margin-top:4px}
+.kpis{display:flex;gap:12px;margin-top:22px;flex-wrap:wrap}
+.kpi{display:flex;align-items:center;gap:12px;background:rgba(255,255,255,.12);border:1px solid rgba(255,255,255,.2);border-radius:16px;padding:8px 18px;-webkit-backdrop-filter:blur(8px);backdrop-filter:blur(8px)}
+.kpi .ic{font-size:24px;color:#a9d1ff}
+.kpi b{display:block;font-size:22px;font-weight:900;line-height:1.2}.kpi span.t{font-size:12.5px;opacity:.85}
+
+main{margin-top:-60px;padding-bottom:56px;position:relative;z-index:2}
+.card{background:var(--bg);border:1px solid var(--line);border-radius:26px;padding:26px;box-shadow:0 24px 56px rgba(6,32,122,.14);animation:rise .45s both}
+html.dark .card{box-shadow:0 24px 56px rgba(0,0,0,.45)}
+@keyframes rise{from{opacity:0;transform:translateY(14px)}}
+.card h2{font-size:22px;font-weight:900;line-height:1.5}
+.card .lead{color:var(--muted);margin:2px 0 18px;font-size:15px}
+
+/* breadcrumb */
+.crumbs{display:flex;align-items:center;gap:6px;flex-wrap:wrap;margin-bottom:14px;font-size:14px;font-weight:700}
+.crumbs a,.crumbs span.cur{display:inline-flex;align-items:center;gap:6px;padding:3px 12px;border-radius:20px;background:var(--soft);color:var(--brand)}
+.crumbs a:hover{background:var(--brand);color:#fff}
+.crumbs span.cur{background:var(--brand);color:#fff}
+html.dark .crumbs span.cur{color:#070f24}
+.crumbs .sep{color:var(--muted);font-size:12px;display:inline-grid}
+
+/* choice cards */
+.grid{display:grid;gap:14px}
+.g3{grid-template-columns:repeat(3,minmax(0,1fr))}
+.choice{position:relative;display:flex;flex-direction:column;align-items:flex-start;gap:10px;text-align:start;padding:20px;border:2px solid var(--line);border-radius:22px;background:var(--bg);transition:transform .2s,border-color .2s,box-shadow .2s;min-height:178px;overflow:hidden}
+.choice .tile{width:54px;height:54px;border-radius:16px;display:grid;place-items:center;font-size:28px;background:linear-gradient(135deg,#0b3fd1,#2f7bff);color:#fff;box-shadow:0 10px 20px rgba(11,63,209,.3)}
+.choice h3{font-size:18px;font-weight:900;line-height:1.5}
+.choice p{font-size:13.5px;color:var(--muted);line-height:1.6}
+.choice .go{margin-top:auto;display:inline-flex;align-items:center;gap:6px;font-weight:800;color:var(--brand);font-size:14px}
+.choice.open:hover{transform:translateY(-4px);border-color:var(--brand);box-shadow:0 16px 34px rgba(11,63,209,.18)}
+.choice.locked{background:var(--soft)}
+.choice.locked .tile{background:var(--line);color:var(--muted);box-shadow:none}
+.choice.locked h3{color:var(--muted)}
+.badge{display:inline-flex;align-items:center;gap:6px;border-radius:20px;padding:0 12px;font-size:12px;font-weight:800;line-height:1.9}
+.badge.ok{background:var(--okbg);color:var(--ok)}
+.badge.soon{background:var(--warnbg);color:var(--warn)}
+.choice .badge{position:absolute;top:16px;inset-inline-end:16px}
+.shake{animation:shake .4s}
+@keyframes shake{20%,60%{transform:translateX(-6px)}40%,80%{transform:translateX(6px)}}
+
+/* specialization list */
+.search{position:relative;margin-bottom:14px}
+.search input{width:100%;padding:13px 46px 13px 16px;border:2px solid var(--line);border-radius:16px;background:var(--bg);color:var(--ink);font:700 16px Cairo,sans-serif;outline:0;transition:.2s}
+.search input:focus{border-color:var(--brand)}
+.search .ic{position:absolute;top:50%;right:16px;transform:translateY(-50%);font-size:20px;color:var(--muted)}
+.sect{font-weight:900;font-size:15px;margin:18px 0 10px;display:flex;align-items:center;gap:8px;color:var(--muted)}
+.list{display:grid;gap:10px}
+.spec{display:flex;align-items:center;gap:14px;width:100%;text-align:start;padding:12px 14px;border:2px solid var(--line);border-radius:18px;background:var(--bg);transition:.2s}
+.spec .tile{width:44px;height:44px;border-radius:13px;display:grid;place-items:center;font-size:22px;background:var(--soft);color:var(--brand);flex:none}
+.spec .nm{flex:1;font-weight:800;font-size:16px;line-height:1.5}
+.spec.open{border-color:#b9ccf7}
+html.dark .spec.open{border-color:#2a4690}
+.spec.open .tile{background:linear-gradient(135deg,#0b3fd1,#2f7bff);color:#fff}
+.spec.open:hover{border-color:var(--brand);transform:translateX(-4px)}
+.spec.locked{background:var(--soft)}
+.spec.locked .nm{color:var(--muted)}
+.empty{text-align:center;color:var(--muted);padding:22px 0;font-weight:700}
+
+/* hub */
+.opts-row{display:flex;gap:16px;flex-wrap:wrap;align-items:center;background:var(--soft);border-radius:18px;padding:12px 16px;margin-bottom:16px}
+.opts-row .l{font-weight:800;font-size:14px;display:flex;align-items:center;gap:6px;color:var(--muted)}
+.pills{display:flex;gap:6px}
+.pill{padding:3px 16px;border:2px solid var(--line);border-radius:30px;background:var(--bg);font-weight:800;font-size:14px;transition:.2s}
+.pill.on{background:var(--brand);border-color:var(--brand);color:#fff}
+html.dark .pill.on{color:#070f24}
+.switch{display:flex;align-items:center;gap:8px;font-weight:800;font-size:14px;cursor:pointer;user-select:none}
+.switch input{width:18px;height:18px;accent-color:#0b3fd1}
+.subj{display:flex;align-items:center;gap:14px;width:100%;text-align:start;padding:14px;border:2px solid var(--line);border-radius:18px;background:var(--bg);transition:.2s}
+.subj .tile{width:48px;height:48px;border-radius:14px;display:grid;place-items:center;font-size:24px;background:var(--soft);color:var(--brand)}
+.subj .nm{flex:1}.subj .nm b{display:block;font-size:16px;font-weight:900;line-height:1.5}.subj .nm small{color:var(--muted);font-size:13px}
+.subj.open:hover{border-color:var(--brand);transform:translateX(-4px)}
+.subj.open .tile{background:linear-gradient(135deg,#0b3fd1,#2f7bff);color:#fff}
+.subj.locked{background:var(--soft)}.subj.locked .nm b{color:var(--muted)}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:10px;border:0;border-radius:15px;padding:12px 30px;background:linear-gradient(135deg,#0b3fd1,#2f7bff);color:#fff;font-size:17px;font-weight:900;box-shadow:0 10px 22px rgba(11,63,209,.35);transition:transform .15s}
+.btn:active{transform:scale(.96)}
+.btn.ghost{background:var(--soft);color:var(--brand);box-shadow:none;border:1px solid var(--line)}
+.btn.full{width:100%;margin-bottom:16px}
+
+/* quiz */
+.qhead{display:flex;justify-content:space-between;align-items:center;font-weight:800;color:var(--muted);font-size:14px}
+.timer{display:inline-flex;align-items:center;gap:6px;background:var(--soft);color:var(--brand);border-radius:20px;padding:2px 14px;font-weight:900}
+.timer.low{background:var(--badbg);color:var(--bad);animation:blink 1s infinite}
+@keyframes blink{50%{opacity:.55}}
+.bar{height:8px;background:var(--soft);border-radius:8px;overflow:hidden;margin:10px 0 18px}
+.bar i{display:block;height:100%;width:0;background:linear-gradient(90deg,#0b3fd1,#6fb1ff);border-radius:8px;transition:width .4s}
+.q{font-size:clamp(19px,3.4vw,24px);font-weight:900;line-height:1.8;margin:6px 0 18px}
+.opts{display:grid;gap:10px}
+.opt{display:flex;gap:12px;align-items:center;width:100%;text-align:start;padding:14px 16px;border:2px solid var(--line);border-radius:16px;background:var(--bg);font-size:17px;font-weight:700;transition:.2s}
+.opt:hover:not([disabled]){border-color:var(--brand);background:var(--soft)}
+.opt b{flex:none;width:30px;height:30px;border-radius:50%;background:var(--soft);color:var(--brand);display:grid;place-items:center;font-size:14px}
+.opt.ok{border-color:var(--ok);background:var(--okbg)}.opt.ok b{background:var(--ok);color:#fff}
+.opt.bad{border-color:var(--bad);background:var(--badbg)}.opt.bad b{background:var(--bad);color:#fff}
+.expl{margin-top:16px;padding:12px 16px;border-radius:14px;background:var(--soft);border-inline-start:5px solid var(--brand);font-size:15px;display:flex;gap:10px;animation:rise .3s both}
+.expl .ic{font-size:20px;color:var(--brand);margin-top:3px}
+.nav{display:flex;justify-content:space-between;align-items:center;margin-top:20px;gap:10px}
+.sub{color:var(--muted)}
+
+/* result */
+.score{text-align:center;padding:8px 0 4px}
+.ring{width:150px;height:150px;margin:auto;position:relative}
+.ring svg{width:100%;height:100%;transform:rotate(-90deg)}
+.ring circle{fill:none;stroke-width:11}
+.ring .bg{stroke:var(--line)}.ring .fg{stroke:var(--brand);stroke-linecap:round;stroke-dasharray:339.3;stroke-dashoffset:339.3;transition:stroke-dashoffset 1.1s cubic-bezier(.2,.8,.2,1)}
+.ring b{position:absolute;inset:0;display:grid;place-items:center;font-size:34px;font-weight:900}
+.msg{display:flex;align-items:center;justify-content:center;gap:8px;font-size:22px;font-weight:900;margin:12px 0 2px}
+.msg .ic{color:var(--brand);font-size:26px}
+.review{margin-top:12px;display:grid;gap:10px}
+.lbl{display:block;font-weight:900;margin:22px 0 4px}
+.rv{border:1px solid var(--line);border-radius:14px;padding:12px 16px}
+.rv .rq{font-weight:800}.rv .ra{font-size:14px;margin-top:4px}
+.rv .you{color:var(--bad)}.rv .rt{color:var(--ok);font-weight:700}
+.acts{display:flex;gap:10px;justify-content:center;flex-wrap:wrap;margin-top:22px}
+
+/* toast */
+.toast{position:fixed;left:50%;bottom:26px;transform:translate(-50%,30px);background:#0a1a4d;color:#fff;border:1px solid rgba(255,255,255,.2);border-radius:16px;padding:10px 20px;font-weight:800;font-size:15px;display:flex;align-items:center;gap:10px;opacity:0;pointer-events:none;transition:.3s;z-index:50;box-shadow:0 14px 34px rgba(0,0,0,.35);max-width:92vw}
+.toast.show{opacity:1;transform:translate(-50%,0)}
+.toast .ic{font-size:20px;color:#fbbf6a}
+
+footer{text-align:center;color:var(--muted);font-size:14px;padding:0 0 30px}
+footer a{color:var(--brand);font-weight:800}
+@media(max-width:760px){.g3{grid-template-columns:1fr}.choice{min-height:0;flex-direction:row;align-items:center;flex-wrap:wrap}.choice .go{margin:0 auto 0 0}.choice .badge{position:static;margin-inline-start:auto}.choice .tx{flex:1;min-width:0}}
+@media(max-width:560px){.card{padding:20px 16px;border-radius:22px}.opt{font-size:16px}.hero{padding:28px 0 86px}.top nav a span.tx2{display:none}.top nav a{padding:6px 10px}}
+@media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
+</style>
 </head>
 <body>
-  <nav class="nav">
-    <a class="nav-brand" id="brandLink" title="Accueil career.econcours.ma">career<span class="dot">.</span>econcours<span class="dot">.</span>ma</a>
-    <button class="nav-cta" id="navCta">Accéder aux services</button>
-  </nav>
+<header class="top">
+  <div class="wrap">
+    <a class="brand" href="https://www.econcours.ma">econcours<i>.ma</i></a>
+    <nav>
+      <a href="https://www.econcours.ma/search/label/wadifa"><span class="ic" data-i="landmark"></span><span class="tx2">المباريات</span></a>
+      <a href="https://www.econcours.ma"><span class="ic" data-i="home"></span><span class="tx2">الموقع الرئيسي</span></a>
+      <button id="dark" class="iconbtn" type="button" aria-label="الوضع الليلي"></button>
+    </nav>
+  </div>
+</header>
 
-  <main class="main-container">
-    <!-- Page Accueil -->
-    <div class="page active" id="pageHome">
-      <section class="hero">
-        <h1>Votre <span class="accent">carrière</span> mérite une stratégie professionnelle</h1>
-        <p>Des services de candidature haut de gamme pour vous démarquer sur le marché de l'emploi au Maroc.</p>
-        <button class="hero-cta" id="heroCta">Découvrir les services →</button>
-      </section>
+<section class="hero">
+  <div class="wrap">
+    <span class="eyebrow"><span class="ic" data-i="cap"></span>منصة التحضير</span>
+    <h1>حضّر مباراتك بثقة</h1>
+    <p>اختر إطارك وتخصصك، وتدرّب على أسئلة تحاكي المباراة بتصحيح فوري وشرح لكل جواب.</p>
+    <div class="kpis">
+      <div class="kpi"><span class="ic" data-i="target"></span><div><b id="k-done">0</b><span class="t">اختبار أنجزته</span></div></div>
+      <div class="kpi"><span class="ic" data-i="trophy"></span><div><b id="k-best">0%</b><span class="t">أفضل نتيجة</span></div></div>
     </div>
+  </div>
+</section>
 
-    <!-- Page Services -->
-    <div class="page" id="pageServices">
-      <div class="services-header">
-        <h2>Nos services professionnels</h2>
-        <p>Choisissez le service adapté à votre objectif de carrière.</p>
-      </div>
-      <div class="services-grid" id="servicesGrid"></div>
-      <div class="back-row">
-        <button class="btn btn-outline" id="backToHomeFromServices">← Retour à l'accueil</button>
-      </div>
-    </div>
+<main class="wrap"><div id="app" aria-live="polite"></div></main>
+<footer><div class="wrap">© 2026 <a href="https://www.econcours.ma">econcours.ma</a> · نتائجك تُحفظ في متصفحك فقط</div></footer>
+<div class="toast" id="toast" role="status"></div>
 
-    <!-- Page Détail Service -->
-    <div class="page" id="pageDetail">
-      <div class="detail-header">
-        <button class="back-btn" id="backToServicesBtn" title="Retour aux services">←</button>
-        <h2 class="detail-title" id="detailTitle">Service</h2>
-      </div>
-      <div id="detailContent"></div>
-    </div>
-  </main>
+<script>
+(function(){
+'use strict';
 
-  <footer class="footer">
-    © 2025 <strong>career.econcours.ma</strong> — Services professionnels de carrière au Maroc. Tous droits réservés.
-  </footer>
+/* ============================================================
+   1) الأيقونات (SVG موحّدة)
+   ============================================================ */
+var IC={
+ wrench:'<path d="M14.7 6.3a1 1 0 0 0 0 1.4l1.6 1.6a1 1 0 0 0 1.4 0l3.77-3.77a6 6 0 0 1-7.94 7.94l-6.91 6.91a2.12 2.12 0 0 1-3-3l6.91-6.91a6 6 0 0 1 7.94-7.94z"/>',
+ briefcase:'<rect x="2" y="7" width="20" height="14" rx="2"/><path d="M16 21V5a2 2 0 0 0-2-2h-4a2 2 0 0 0-2 2v16"/>',
+ landmark:'<path d="M3 21h18M5 21V10M9 21V10M15 21V10M19 21V10M2 10l10-7 10 7z"/>',
+ home:'<path d="M3 9l9-7 9 7v11a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z"/><path d="M9 22V12h6v10"/>',
+ lock:'<rect x="4" y="11" width="16" height="10" rx="2"/><path d="M8 11V7a4 4 0 0 1 8 0v4"/>',
+ check:'<path d="M20 6L9 17l-5-5"/>',
+ search:'<circle cx="11" cy="11" r="7"/><path d="M21 21l-4.3-4.3"/>',
+ arrow:'<path d="M19 12H5M12 19l-7-7 7-7"/>',
+ chev:'<path d="M15 18l-6-6 6-6"/>',
+ coins:'<circle cx="8" cy="8" r="6"/><path d="M18.09 10.37A6 6 0 1 1 10.34 18M7 6h1v4M16.71 13.88l.7.71-2.82 2.82"/>',
+ calc:'<rect x="4" y="2" width="16" height="20" rx="2"/><path d="M8 6h8M8 11h.01M12 11h.01M16 11h.01M8 15h.01M12 15h.01M16 15h.01M8 19h.01M12 19h.01M16 19h.01"/>',
+ percent:'<path d="M19 5L5 19"/><circle cx="6.5" cy="6.5" r="2.5"/><circle cx="17.5" cy="17.5" r="2.5"/>',
+ scale:'<path d="M12 3v18M5 7h14M5 7l-3 8a4 4 0 0 0 6 0L5 7zM19 7l-3 8a4 4 0 0 0 6 0l-3-8z"/>',
+ book:'<path d="M4 19.5A2.5 2.5 0 0 1 6.5 17H20V3H6.5A2.5 2.5 0 0 0 4 5.5v14zM20 17v4H6.5A2.5 2.5 0 0 1 4 18.5"/>',
+ globe:'<circle cx="12" cy="12" r="10"/><path d="M2 12h20M12 2a15.3 15.3 0 0 1 4 10 15.3 15.3 0 0 1-4 10 15.3 15.3 0 0 1-4-10 15.3 15.3 0 0 1 4-10z"/>',
+ lang:'<path d="M5 8l6 6M4 14l6-6 2-3M2 5h12M7 2h1M22 22l-5-10-5 10M14 18h6"/>',
+ clock:'<circle cx="12" cy="12" r="10"/><path d="M12 6v6l4 2"/>',
+ trophy:'<path d="M6 9H4.5a2.5 2.5 0 0 1 0-5H6M18 9h1.5a2.5 2.5 0 0 0 0-5H18M4 22h16M10 14.66V17c0 .55-.47.98-.97 1.21C7.85 18.75 7 20.24 7 22M14 14.66V17c0 .55.47.98.97 1.21C16.15 18.75 17 20.24 17 22M18 2H6v7a6 6 0 0 0 12 0V2z"/>',
+ refresh:'<path d="M3 12a9 9 0 0 1 15-6.7L21 8M21 3v5h-5M21 12a9 9 0 0 1-15 6.7L3 16M3 21v-5h5"/>',
+ target:'<circle cx="12" cy="12" r="10"/><circle cx="12" cy="12" r="6"/><circle cx="12" cy="12" r="2"/>',
+ hourglass:'<path d="M5 22h14M5 2h14M17 22v-4.17a2 2 0 0 0-.59-1.41L12 12l-4.41 4.42A2 2 0 0 0 7 17.83V22M7 2v4.17a2 2 0 0 0 .59 1.41L12 12l4.41-4.42A2 2 0 0 0 17 6.17V2"/>',
+ cap:'<path d="M22 10L12 5 2 10l10 5 10-5zM6 12v5c3 3 9 3 12 0v-5"/>',
+ bulb:'<path d="M9 18h6M10 22h4M12 2a7 7 0 0 0-4 12.7c.6.5 1 1.3 1 2.3h6c0-1 .4-1.8 1-2.3A7 7 0 0 0 12 2z"/>',
+ moon:'<path d="M21 12.8A9 9 0 1 1 11.2 3a7 7 0 0 0 9.8 9.8z"/>',
+ sun:'<circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M4.9 4.9l1.4 1.4M17.7 17.7l1.4 1.4M2 12h2M20 12h2M4.9 19.1l1.4-1.4M17.7 6.3l1.4-1.4"/>',
+ monitor:'<rect x="2" y="3" width="20" height="14" rx="2"/><path d="M8 21h8M12 17v4"/>',
+ zap:'<path d="M13 2L3 14h9l-1 8 10-12h-9l1-8z"/>',
+ flask:'<path d="M10 2v7.5L4 20a1 1 0 0 0 .9 1.5h14.2a1 1 0 0 0 .9-1.5L14 9.5V2M8.5 2h7M7 16h10"/>',
+ leaf:'<path d="M11 20A7 7 0 0 1 9.8 6.1C15.5 5 17 4.48 19 2c1 2 2 4.18 2 8 0 5.5-4.78 10-10 10zM2 21c0-3 1.85-5.36 5.08-6"/>',
+ building:'<rect x="4" y="2" width="16" height="20" rx="2"/><path d="M9 22v-4h6v4M8 6h.01M12 6h.01M16 6h.01M8 10h.01M12 10h.01M16 10h.01M8 14h.01M12 14h.01M16 14h.01"/>',
+ heart:'<path d="M20.8 4.6a5.5 5.5 0 0 0-7.8 0L12 5.7l-1-1.1a5.5 5.5 0 0 0-7.8 7.8l1 1.1L12 21l7.8-7.5 1-1.1a5.5 5.5 0 0 0 0-7.8z"/>',
+ map:'<path d="M1 6v16l7-4 8 4 7-4V2l-7 4-8-4-7 4zM8 2v16M16 6v16"/>',
+ plane:'<path d="M17.8 19.2L16 11l3.5-3.5C21 6 21.5 4 21 3c-1-.5-3 0-4.5 1.5L13 8 4.8 6.2c-.5-.1-.9.1-1.1.5l-.3.5c-.2.5-.1 1 .3 1.3L9 12l-2 3H4l-1 1 3 2 2 3 1-1v-3l3-2 3.5 5.3c.3.4.8.5 1.3.3l.5-.2c.4-.3.6-.7.5-1.2z"/>',
+ info:'<circle cx="12" cy="12" r="10"/><path d="M12 16v-4M12 8h.01"/>'
+};
+function svg(n){return '<svg viewBox="0 0 24 24" aria-hidden="true">'+(IC[n]||'')+'</svg>'}
+function ico(n,cls){var s=document.createElement('span');s.className='ic'+(cls?' '+cls:'');s.innerHTML=svg(n);return s}
+Array.prototype.forEach.call(document.querySelectorAll('[data-i]'),function(n){n.innerHTML=svg(n.getAttribute('data-i'))});
 
-  <script>
-    (function() {
-      const GROQ_API_KEY = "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";
-      const GROQ_URL = "https://api.groq.com/openai/v1/chat/completions";
-      const MODEL = "llama-3.3-70b-versatile";
-      const WHATSAPP_NUMBER = "212644455893";
+/* ============================================================
+   2) الإطارات والتخصصات
+   ============================================================ */
+var GRADES=[
+  {id:'tech3',  title:'تقني من الدرجة الثالثة',  desc:'اختر تخصصك وابدأ التدرب على أسئلة المباراة.',  icon:'wrench',    open:true},
+  {id:'admin3', title:'متصرف من الدرجة الثالثة',  desc:'الإطار الإداري، قيد الإعداد.',               icon:'briefcase', open:false},
+  {id:'admin2', title:'متصرف من الدرجة الثانية',  desc:'الإطار الإداري، قيد الإعداد.',               icon:'landmark',  open:false}
+];
 
-      const SERVICES = [
-        { id: 'cv', title: 'CV professionnel optimisé', desc: 'Un curriculum vitae structuré et percutant, adapté aux standards du recrutement.', icon: '📋' },
-        { id: 'lettre', title: 'Lettre de motivation', desc: 'Une lettre personnalisée qui met en valeur votre parcours et votre valeur ajoutée.', icon: '📝' },
-        { id: 'email', title: 'Email de candidature', desc: 'Un message professionnel complet pour accompagner votre dossier de candidature.', icon: '📧' },
-        { id: 'interview', title: 'Simulation d\'entretien', desc: 'Un consultant vous pose des questions de recruteur et évalue vos réponses.', icon: '🎤' },
-        { id: 'analyse', title: 'Analyse et amélioration de CV', desc: 'Diagnostic complet de votre CV existant avec recommandations ciblées.', icon: '🔍' },
-        { id: 'linkedin', title: 'Profil LinkedIn professionnel', desc: 'Optimisation complète de votre profil pour attirer les recruteurs.', icon: '🔗' },
-        { id: 'objectif', title: 'Objectif de carrière', desc: 'Définition claire et stratégique de votre projet professionnel.', icon: '🎯' },
-      ];
+var SPECS={
+  tech3:[
+    /* التخصصات المتاحة المرتبطة بالمالية والمحاسبة */
+    {id:'gestion', title:'تدبير المقاولات (المالية والمحاسبة)', icon:'coins',     open:true, content:'finance'},
+    {id:'compta',  title:'المحاسبة',                           icon:'calc',      open:true, content:'finance'},
+    {id:'finance', title:'التسيير المالي والمحاسباتي',          icon:'percent',   open:true, content:'finance'},
+    {id:'admgest', title:'التسيير الإداري والمحاسباتي',         icon:'briefcase', open:true, content:'finance'},
+    /* تخصصات قيد الإعداد */
+    {id:'info',    title:'المعلوميات',                  icon:'monitor',  open:false},
+    {id:'elec',    title:'الكهرباء',                    icon:'zap',      open:false},
+    {id:'meca',    title:'الميكانيك',                   icon:'wrench',   open:false},
+    {id:'btp',     title:'البناء والأشغال العمومية',    icon:'building', open:false},
+    {id:'topo',    title:'الطبوغرافيا',                 icon:'map',      open:false},
+    {id:'chim',    title:'الكيمياء والمختبرات',         icon:'flask',    open:false},
+    {id:'agri',    title:'الفلاحة',                     icon:'leaf',     open:false},
+    {id:'sante',   title:'الصحة',                       icon:'heart',    open:false},
+    {id:'tour',    title:'السياحة والفندقة',            icon:'plane',    open:false},
+    {id:'elect',   title:'الإلكترونيك',                 icon:'zap',      open:false}
+  ]
+};
 
-      let currentService = null;
+/* ============================================================
+   3) المحتوى (سيتم استبداله بمحتواك لاحقاً)
+   ============================================================ */
+var CONTENT={
+  finance:{subjects:[
+    {id:'compta', title:'المحاسبة العامة', icon:'calc', items:[
+      {q:'ما هي المعادلة المحاسبية الأساسية؟',o:['الأصول = الخصوم + حقوق الملكية','الأصول = الخصوم - حقوق الملكية','الأصول + الخصوم = حقوق الملكية','الخصوم = الأصول + حقوق الملكية'],a:0,e:'ما تملكه المقاولة (الأصول) يموَّل إما بالديون (الخصوم) أو بأموال الملاك (حقوق الملكية).'},
+      {q:'أي مما يلي يُعد من الأصول الثابتة؟',o:['البضائع في المخزون','الآلات والمعدات','الزبائن','الصندوق'],a:1,e:'الآلات والمعدات تُستعمل لمدة طويلة في النشاط، فهي أصول ثابتة.'},
+      {q:'ما هو المعدل العادي للضريبة على القيمة المضافة بالمغرب؟',o:['10٪','14٪','20٪','25٪'],a:2,e:'المعدل العادي هو 20٪، وهناك معدلات مخفضة لبعض المواد والخدمات.'}
+    ]},
+    {id:'tax',    title:'الجبايات والضرائب', icon:'percent', items:[]},
+    {id:'fin',    title:'التسيير المالي',    icon:'coins',   items:[]},
+    {id:'law',    title:'القانون الإداري والتجاري', icon:'scale', items:[]},
+    {id:'culture',title:'الثقافة العامة',    icon:'globe',   items:[]},
+    {id:'french', title:'اللغة الفرنسية',    icon:'lang',    items:[]}
+  ]}
+};
 
-      const pageHome = document.getElementById('pageHome');
-      const pageServices = document.getElementById('pageServices');
-      const pageDetail = document.getElementById('pageDetail');
-      const servicesGrid = document.getElementById('servicesGrid');
-      const detailTitle = document.getElementById('detailTitle');
-      const detailContent = document.getElementById('detailContent');
+/* ============================================================
+   4) أدوات عامة
+   ============================================================ */
+var app=document.getElementById('app'),root=document.documentElement;
+function el(tag,cls,text){var n=document.createElement(tag);if(cls)n.className=cls;if(text!=null)n.textContent=text;return n}
+function store(k,v){try{if(v===undefined)return JSON.parse(localStorage.getItem(k));localStorage.setItem(k,JSON.stringify(v))}catch(e){return null}}
+function shuffle(a){a=a.slice();for(var i=a.length-1;i>0;i--){var j=Math.floor(Math.random()*(i+1)),t=a[i];a[i]=a[j];a[j]=t}return a}
+var LET=['أ','ب','ج','د'],stopQuiz=null,tt=null;
 
-      function showHome() {
-        pageHome.classList.add('active');
-        pageServices.classList.remove('active');
-        pageDetail.classList.remove('active');
-        window.scrollTo({ top: 0, behavior: 'smooth' });
-      }
+function toast(msg){
+  var t=document.getElementById('toast');t.textContent='';t.appendChild(ico('hourglass'));t.appendChild(document.createTextNode(msg));
+  t.classList.add('show');clearTimeout(tt);tt=setTimeout(function(){t.classList.remove('show')},2400);
+}
+function soon(node){
+  node.classList.remove('shake');void node.offsetWidth;node.classList.add('shake');
+  toast('هذا القسم قيد الإعداد وسيتوفر قريباً');
+}
+function badge(open){
+  var b=el('span','badge '+(open?'ok':'soon'));
+  b.appendChild(ico(open?'check':'hourglass'));b.appendChild(document.createTextNode(open?'متاح':'قيد الإعداد'));return b;
+}
 
-      function showServices() {
-        pageHome.classList.remove('active');
-        pageServices.classList.add('active');
-        pageDetail.classList.remove('active');
-        window.scrollTo({ top: 0, behavior: 'smooth' });
-      }
+/* الوضع الليلي */
+var db=document.getElementById('dark');
+function paintMode(){db.innerHTML=svg(root.classList.contains('dark')?'sun':'moon')}
+db.onclick=function(){var d=root.classList.toggle('dark');try{localStorage.setItem('theme',d?'dark':'light')}catch(e){}paintMode()};
+paintMode();
 
-      function showDetail(serviceId) {
-        const svc = SERVICES.find(s => s.id === serviceId);
-        if (!svc) return;
-        currentService = svc;
-        detailTitle.textContent = `${svc.icon} ${svc.title}`;
-        pageHome.classList.remove('active');
-        pageServices.classList.remove('active');
-        pageDetail.classList.add('active');
-        renderDetail(svc);
-        window.scrollTo({ top: 0, behavior: 'smooth' });
-      }
+function paintStats(){
+  var s=store('stats')||{done:0,best:0};
+  document.getElementById('k-done').textContent=s.done;
+  document.getElementById('k-best').textContent=s.best+'%';
+}
+paintStats();
 
-      function renderServicesGrid() {
-        servicesGrid.innerHTML = SERVICES.map(svc => `
-          <article class="service-card" data-service="${svc.id}">
-            <div class="service-icon">${svc.icon}</div>
-            <h3>${svc.title}</h3>
-            <p>${svc.desc}</p>
-          </article>
-        `).join('');
+/* مسار التنقل */
+function crumbs(parts){
+  var c=el('div','crumbs');
+  parts.forEach(function(p,i){
+    if(i)c.appendChild((function(){var s=el('span','sep');s.innerHTML=svg('chev');return s})());
+    var last=i===parts.length-1,n=el(last?'span':'a',last?'cur':'',p[0]);
+    if(!last)n.href=p[1];
+    c.appendChild(n);
+  });
+  return c;
+}
+function go(h){location.hash=h}
+function back(){return stopQuiz&&stopQuiz()}
 
-        servicesGrid.querySelectorAll('.service-card').forEach(card => {
-          card.addEventListener('click', () => {
-            const id = card.dataset.service;
-            if (id) showDetail(id);
-          });
-        });
-      }
+/* ============================================================
+   5) الشاشات
+   ============================================================ */
+/* 5.1 اختيار الإطار */
+function viewHome(){
+  app.textContent='';
+  var card=el('section','card');
+  card.appendChild(el('h2','','اختر إطارك'));
+  card.appendChild(el('p','lead','حدّد الإطار الذي تحضّر له المباراة.'));
+  var g=el('div','grid g3');
+  GRADES.forEach(function(x){
+    var b=el('button','choice '+(x.open?'open':'locked'));b.type='button';
+    var tile=el('span','tile');tile.innerHTML=svg(x.icon);
+    var tx=el('div','tx');tx.appendChild(el('h3','',x.title));tx.appendChild(el('p','',x.desc));
+    b.appendChild(tile);b.appendChild(tx);b.appendChild(badge(x.open));
+    if(x.open){
+      var gl=el('span','go','ابدأ');gl.appendChild(ico('arrow'));b.appendChild(gl);
+      b.onclick=function(){go('#/'+x.id)};
+    }else b.onclick=function(){soon(b)};
+    g.appendChild(b);
+  });
+  card.appendChild(g);app.appendChild(card);
+}
 
-      async function callGroq(sys, usr) {
-        const r = await fetch(GROQ_URL, {
-          method: "POST",
-          headers: {
-            "Content-Type": "application/json",
-            "Authorization": `Bearer ${GROQ_API_KEY}`
-          },
-          body: JSON.stringify({
-            model: MODEL,
-            messages: [
-              { role: "system", content: sys },
-              { role: "user", content: usr }
-            ],
-            temperature: 0.75,
-            max_tokens: 900
-          })
-        });
-        if (!r.ok) throw new Error(`API ${r.status}`);
-        const d = await r.json();
-        return d.choices[0].message.content.trim();
-      }
+/* 5.2 اختيار التخصص */
+function viewSpecs(gid){
+  var grade=GRADES.filter(function(x){return x.id===gid})[0],list=SPECS[gid];
+  if(!grade||!grade.open||!list)return go('#/');
+  app.textContent='';
+  var card=el('section','card');
+  card.appendChild(crumbs([['الإطارات','#/'],[grade.title]]));
+  card.appendChild(el('h2','','اختر تخصصك'));
+  card.appendChild(el('p','lead','التخصصات المتاحة حالياً: تدبير المقاولات (المالية والمحاسبة) وما يرتبط بها. البقية قيد الإعداد.'));
 
-      function getWhatsAppLink(serviceTitle, userName) {
-        const msg = `Bonjour, je souhaite activer l'abonnement 50 MAD/an pour career.econcours.ma. Service demandé: ${serviceTitle}. Nom: ${userName}`;
-        return `https://wa.me/${WHATSAPP_NUMBER}?text=${encodeURIComponent(msg)}`;
-      }
+  var sb=el('label','search'),inp=document.createElement('input');
+  inp.type='search';inp.placeholder='ابحث عن تخصص...';inp.setAttribute('aria-label','بحث عن تخصص');
+  sb.appendChild(inp);sb.appendChild(ico('search'));card.appendChild(sb);
 
-      function renderDetail(svc) {
-        if (svc.id === 'interview') { renderInterview(); return; }
+  var box=el('div');card.appendChild(box);
 
-        detailContent.innerHTML = `
-          <div class="form-card">
-            <div class="form-grid">
-              <div class="form-row">
-                <div class="form-group"><label>Nom complet</label><input type="text" id="fName" placeholder="Votre nom complet" autocomplete="name"></div>
-                <div class="form-group"><label>Ville</label><input type="text" id="fCity" placeholder="Votre ville" autocomplete="address-level2"></div>
-              </div>
-              <div class="form-row">
-                <div class="form-group"><label>Formation / Diplôme</label><input type="text" id="fDegree" placeholder="Votre plus haut diplôme"></div>
-                <div class="form-group"><label>Poste visé</label><input type="text" id="fJob" placeholder="Poste recherché"></div>
-              </div>
-              <div class="form-group"><label>Compétences</label><textarea id="fSkills" rows="2" placeholder="Vos compétences principales (séparées par des virgules)"></textarea></div>
-            </div>
-            <div class="form-error" id="formError">Veuillez remplir tous les champs obligatoires.</div>
-            <button class="btn btn-primary btn-full" id="genBtn" style="margin-top:1rem;" disabled>Générer le document</button>
-          </div>
-          <div id="loaderBox" class="loader-box" style="display:none;"><div class="spinner"></div> Préparation de votre document professionnel...</div>
-          <div class="result-card" id="resultCard">
-            <div class="result-badge" id="resultBadge">Document généré</div>
-            <div class="result-body" id="resultBody"></div>
-            <div class="result-actions">
-              <button class="btn btn-outline" id="copyBtn">Copier</button>
-              <button class="btn btn-ghost" id="regenBtn">Regénérer</button>
-              <button class="btn btn-outline" id="exportPdf">PDF</button>
-              <button class="btn btn-outline" id="exportDoc">Word</button>
-            </div>
-          </div>
-          <div class="upgrade-card" id="upgradeCard" style="display:none;">
-            <h4>Débloquez toutes les fonctionnalités</h4>
-            <p>Abonnement annuel pour un accès illimité à tous les services professionnels.</p>
-            <div class="price">50 MAD <span>/ an</span></div>
-            <button class="btn btn-accent btn-full" id="upgradeBtn" style="margin-top:0.8rem;">Activer maintenant via WhatsApp</button>
-          </div>
-        `;
+  function row(s){
+    var b=el('button','spec '+(s.open?'open':'locked'));b.type='button';
+    var tile=el('span','tile');tile.innerHTML=svg(s.icon);
+    b.appendChild(tile);b.appendChild(el('span','nm',s.title));b.appendChild(badge(s.open));
+    if(s.open){b.appendChild(ico('chev'));b.onclick=function(){go('#/'+gid+'/'+s.id)}}
+    else b.onclick=function(){soon(b)};
+    return b;
+  }
+  function paint(){
+    var q=inp.value.trim();box.textContent='';
+    var m=list.filter(function(s){return !q||s.title.indexOf(q)>-1});
+    if(!m.length){box.appendChild(el('div','empty','لا توجد تخصصات مطابقة'));return}
+    [[true,'متاحة الآن','check'],[false,'قيد الإعداد','hourglass']].forEach(function(sec){
+      var part=m.filter(function(s){return s.open===sec[0]});
+      if(!part.length)return;
+      var h=el('div','sect');h.appendChild(ico(sec[2]));h.appendChild(document.createTextNode(sec[1]+' ('+part.length+')'));
+      box.appendChild(h);
+      var l=el('div','list');part.forEach(function(s){l.appendChild(row(s))});box.appendChild(l);
+    });
+  }
+  inp.oninput=paint;paint();
+  app.appendChild(card);
+}
 
-        const fName = document.getElementById('fName'), fCity = document.getElementById('fCity'), fJob = document.getElementById('fJob'), fSkills = document.getElementById('fSkills');
-        const genBtn = document.getElementById('genBtn'), formError = document.getElementById('formError');
-        const loaderBox = document.getElementById('loaderBox'), resultCard = document.getElementById('resultCard'), resultBody = document.getElementById('resultBody'), resultBadge = document.getElementById('resultBadge');
-        const upgradeCard = document.getElementById('upgradeCard');
-        let lastContent = '';
+/* 5.3 المواد */
+function viewHub(gid,sid){
+  var grade=GRADES.filter(function(x){return x.id===gid})[0];
+  var spec=(SPECS[gid]||[]).filter(function(x){return x.id===sid})[0];
+  if(!grade||!spec||!spec.open)return go('#/'+(grade&&grade.open?gid:''));
+  var data=CONTENT[spec.content];if(!data)return go('#/'+gid);
+  app.textContent='';
+  var count=10,timed=true;
+  var card=el('section','card');
+  card.appendChild(crumbs([['الإطارات','#/'],[grade.title,'#/'+gid],[spec.title]]));
+  card.appendChild(el('h2','','اختر المادة'));
+  card.appendChild(el('p','lead','ابدأ باختبار شامل أو تدرّب على مادة واحدة.'));
 
-        function checkForm() {
-          const valid = fName.value.trim() && fCity.value.trim() && fJob.value.trim() && fSkills.value.trim();
-          genBtn.disabled = !valid;
-          if (valid) formError.classList.remove('visible');
-        }
-        [fName, fCity, fJob, fSkills].forEach(el => el.addEventListener('input', checkForm));
+  var o=el('div','opts-row');
+  var a1=el('span','l');a1.appendChild(ico('target'));a1.appendChild(document.createTextNode('عدد الأسئلة'));o.appendChild(a1);
+  var pills=el('div','pills');
+  [[5,'5'],[10,'10'],[0,'الكل']].forEach(function(c){
+    var p=el('button','pill'+(c[0]===count?' on':''),c[1]);p.type='button';
+    p.onclick=function(){count=c[0];Array.prototype.forEach.call(pills.children,function(x){x.classList.toggle('on',x===p)})};
+    pills.appendChild(p);
+  });
+  o.appendChild(pills);
+  var sw=el('label','switch'),cb=document.createElement('input');cb.type='checkbox';cb.checked=true;cb.onchange=function(){timed=cb.checked};
+  sw.appendChild(cb);sw.appendChild(ico('clock'));sw.appendChild(document.createTextNode('مؤقّت 30 ثانية'));o.appendChild(sw);
+  card.appendChild(o);
 
-        genBtn.addEventListener('click', async () => {
-          if (!fName.value.trim() || !fCity.value.trim() || !fJob.value.trim() || !fSkills.value.trim()) {
-            formError.classList.add('visible');
-            return;
-          }
-          formError.classList.remove('visible');
-          loaderBox.style.display = 'flex';
-          resultCard.classList.remove('visible');
-          upgradeCard.style.display = 'none';
+  function run(items){
+    var pool=shuffle(items);if(count>0)pool=pool.slice(0,count);
+    quiz(pool,timed,'#/'+gid+'/'+sid);
+  }
+  var all=[];data.subjects.forEach(function(s){all=all.concat(s.items)});
+  var full=el('button','btn full');full.type='button';
+  full.appendChild(ico('target'));full.appendChild(document.createTextNode('اختبار شامل ('+all.length+' سؤال)'));
+  if(all.length)full.onclick=function(){run(all)};else{full.style.opacity='.5';full.onclick=function(){soon(full)}}
+  card.appendChild(full);
 
-          const user = {
-            name: fName.value.trim(),
-            city: fCity.value.trim(),
-            degree: document.getElementById('fDegree').value.trim() || 'Non spécifié',
-            job: fJob.value.trim(),
-            skills: fSkills.value.trim()
-          };
+  var l=el('div','list');
+  data.subjects.forEach(function(s){
+    var has=s.items.length>0,b=el('button','subj '+(has?'open':'locked'));b.type='button';
+    var tile=el('span','tile');tile.innerHTML=svg(s.icon);
+    var nm=el('span','nm');nm.appendChild(el('b','',s.title));nm.appendChild(el('small','',has?s.items.length+' سؤال':'سيضاف المحتوى قريباً'));
+    b.appendChild(tile);b.appendChild(nm);
+    if(has){b.appendChild(ico('chev'));b.onclick=function(){run(s.items)}}
+    else{b.appendChild(badge(false));b.onclick=function(){soon(b)}}
+    l.appendChild(b);
+  });
+  card.appendChild(l);app.appendChild(card);
+}
 
-          const systemPrompt = "Tu es un expert en recrutement et rédaction professionnelle. Réponds UNIQUEMENT en français. Structure ta réponse avec Titre, Contenu, Points clés, et Conclusion. N'invente aucune information non fournie. Si des données manquent, indique-le sans inventer.";
-          const prompts = {
-            cv: `Rédige un CV professionnel structuré. Nom: ${user.name}, Ville: ${user.city}, Diplôme: ${user.degree}, Poste visé: ${user.job}, Compétences: ${user.skills}. Format: Titre, Contenu, Points clés, Conclusion.`,
-            lettre: `Rédige une lettre de motivation professionnelle. Candidat: ${user.name}, Ville: ${user.city}, Diplôme: ${user.degree}, Poste: ${user.job}, Compétences: ${user.skills}. Format: Titre, Contenu, Points clés, Conclusion.`,
-            email: `Rédige un email de candidature professionnel. ${user.name}, Poste: ${user.job}, Compétences: ${user.skills}. Format: Titre, Contenu, Points clés, Conclusion.`,
-            analyse: `Analyse ce profil et donne des recommandations. ${user.name}, Compétences: ${user.skills}, Poste: ${user.job}, Diplôme: ${user.degree}. Format: Titre, Contenu, Points clés, Conclusion.`,
-            linkedin: `Rédige un profil LinkedIn professionnel. ${user.name}, Poste: ${user.job}, Compétences: ${user.skills}, Ville: ${user.city}. Format: Titre, Contenu, Points clés, Conclusion.`,
-            objectif: `Rédige un objectif de carrière stratégique. ${user.name}, Poste visé: ${user.job}, Compétences: ${user.skills}. Format: Titre, Contenu, Points clés, Conclusion.`,
-          };
+/* 5.4 الاختبار */
+function quiz(list,timed,backHash){
+  var i=0,score=0,wrong=[],tick=null,left=30,locked=false;
+  function stop(){if(tick){clearInterval(tick);tick=null}}
+  stopQuiz=function(){stop();stopQuiz=null};
 
-          try {
-            const content = await callGroq(systemPrompt, prompts[svc.id]);
-            lastContent = content;
-            resultBadge.textContent = svc.title;
-            resultBody.textContent = content;
-            resultCard.classList.add('visible');
-            upgradeCard.style.display = 'block';
-            document.getElementById('upgradeBtn').addEventListener('click', () => {
-              window.open(getWhatsAppLink(svc.title, user.name), '_blank');
-            });
-          } catch {
-            resultBody.textContent = "Une erreur est survenue. Veuillez réessayer.";
-            resultCard.classList.add('visible');
-          } finally {
-            loaderBox.style.display = 'none';
-          }
-        });
+  function show(){
+    stop();locked=false;
+    var it=list[i];app.textContent='';
+    var card=el('section','card');
+    var head=el('div','qhead');
+    head.appendChild(el('span','','السؤال '+(i+1)+' من '+list.length));
+    var tm=el('span','timer');tm.appendChild(ico('clock'));var tn=el('span','',timed?'30':'∞');tm.appendChild(tn);
+    head.appendChild(tm);card.appendChild(head);
+    var bar=el('div','bar'),fill=document.createElement('i');bar.appendChild(fill);card.appendChild(bar);
+    requestAnimationFrame(function(){fill.style.width=(i/list.length*100)+'%'});
+    card.appendChild(el('div','q',it.q));
 
-        document.getElementById('copyBtn').addEventListener('click', () => {
-          if (lastContent) navigator.clipboard.writeText(lastContent).then(() => alert('Document copié avec succès.'));
-        });
-        document.getElementById('regenBtn').addEventListener('click', () => genBtn.click());
-        document.getElementById('exportPdf').addEventListener('click', () => exportFile(lastContent, svc.id, 'pdf'));
-        document.getElementById('exportDoc').addEventListener('click', () => exportFile(lastContent, svc.id, 'doc'));
-      }
+    var opts=el('div','opts'),btns=[];
+    shuffle(it.o.map(function(_,k){return k})).forEach(function(orig,pos){
+      var b=el('button','opt');b.type='button';
+      b.appendChild(el('b','',LET[pos]));b.appendChild(el('span','',it.o[orig]));b.dataset.orig=orig;
+      b.onclick=function(){answer(orig)};opts.appendChild(b);btns.push(b);
+    });
+    card.appendChild(opts);
 
-      function exportFile(content, name, ext) {
-        if (!content) return;
-        const mime = ext === 'pdf' ? 'application/pdf' : 'application/msword';
-        const blob = new Blob([content], { type: mime });
-        const url = URL.createObjectURL(blob);
-        const a = document.createElement('a');
-        a.href = url;
-        a.download = `${name}_career_econcours.${ext}`;
-        a.click();
-        URL.revokeObjectURL(url);
-      }
+    var navb=el('div','nav'),note=el('span','sub','');
+    var next=el('button','btn',i===list.length-1?'عرض النتيجة':'السؤال التالي');next.type='button';next.style.display='none';
+    next.appendChild(ico('arrow'));
+    next.onclick=function(){i++;if(i<list.length)show();else finish()};
+    navb.appendChild(note);navb.appendChild(next);card.appendChild(navb);app.appendChild(card);
 
-      function renderInterview() {
-        detailContent.innerHTML = `
-          <div class="form-card">
-            <div class="form-row">
-              <div class="form-group"><label>Poste visé</label><input type="text" id="ivJob" placeholder="Poste pour l'entretien"></div>
-              <div class="form-group"><label>Entreprise</label><input type="text" id="ivCompany" placeholder="Nom de l'entreprise (optionnel)"></div>
-            </div>
-            <div class="form-error" id="ivError">Veuillez indiquer le poste.</div>
-            <button class="btn btn-primary btn-full" id="ivStart" style="margin-top:1rem;" disabled>Démarrer la simulation</button>
-          </div>
-          <div class="result-card" id="ivCard" style="display:none;">
-            <div class="result-badge">Simulation d'entretien</div>
-            <div id="ivChat" style="display:flex;flex-direction:column;gap:0.7rem;max-height:340px;overflow-y:auto;margin-bottom:1rem;"></div>
-            <div id="ivInputRow" style="display:flex;gap:0.5rem;"><input type="text" id="ivAnswer" placeholder="Votre réponse..." style="flex:1;"><button class="btn btn-primary" id="ivSend">Envoyer</button></div>
-            <div id="ivScore" style="display:none;background:#f5f4f0;padding:1rem;border-radius:var(--radius);text-align:center;font-weight:600;margin-top:1rem;"></div>
-            <button class="btn btn-outline btn-full" id="ivRestart" style="display:none;margin-top:0.7rem;">Nouvelle simulation</button>
-          </div>
-          <div class="upgrade-card" id="ivUpgrade" style="display:none;">
-            <h4>Débloquez toutes les fonctionnalités</h4>
-            <p>Abonnement annuel pour un accès illimité.</p>
-            <div class="price">50 MAD <span>/ an</span></div>
-            <button class="btn btn-accent btn-full" id="ivUpgradeBtn" style="margin-top:0.8rem;">Activer maintenant via WhatsApp</button>
-          </div>
-        `;
+    function answer(pick){
+      if(locked)return;locked=true;stop();
+      btns.forEach(function(b){b.disabled=true;var o=+b.dataset.orig;if(o===it.a)b.classList.add('ok');else if(o===pick)b.classList.add('bad')});
+      if(pick===it.a)score++;else wrong.push({q:it.q,you:pick===null?null:it.o[pick],right:it.o[it.a]});
+      if(it.e){var ex=el('div','expl');ex.appendChild(ico('bulb'));ex.appendChild(el('span','',it.e));card.insertBefore(ex,navb)}
+      if(pick===null)note.textContent='انتهى الوقت';
+      next.style.display='inline-flex';next.focus();
+    }
+    if(timed){
+      left=30;
+      tick=setInterval(function(){left--;tn.textContent=left;tm.classList.toggle('low',left<=10);if(left<=0)answer(null)},1000);
+    }
+  }
 
-        const jobI = document.getElementById('ivJob'), compI = document.getElementById('ivCompany'), start = document.getElementById('ivStart'), err = document.getElementById('ivError');
-        const card = document.getElementById('ivCard'), chat = document.getElementById('ivChat'), inpRow = document.getElementById('ivInputRow');
-        const ansI = document.getElementById('ivAnswer'), send = document.getElementById('ivSend'), score = document.getElementById('ivScore'), restart = document.getElementById('ivRestart');
-        const upgradeCard = document.getElementById('ivUpgrade');
-        let qs = [], ans = [], idx = 0;
-        const TOTAL = 4;
+  function finish(){
+    stop();
+    var pct=Math.round(score/list.length*100),s=store('stats')||{done:0,best:0};
+    s.done++;if(pct>s.best)s.best=pct;store('stats',s);paintStats();
+    app.textContent='';
+    var card=el('section','card'),sc=el('div','score'),ring=el('div','ring');
+    ring.innerHTML='<svg viewBox="0 0 120 120"><circle class="bg" cx="60" cy="60" r="54"/><circle class="fg" cx="60" cy="60" r="54"/></svg>';
+    ring.appendChild(el('b','',pct+'%'));sc.appendChild(ring);
+    var m=el('div','msg');m.appendChild(ico(pct>=80?'trophy':pct>=50?'target':'refresh'));
+    m.appendChild(document.createTextNode(pct>=80?'ممتاز! أنت جاهز':pct>=50?'جيد، واصل التدريب':'لا بأس، التكرار طريق النجاح'));
+    sc.appendChild(m);sc.appendChild(el('div','sub','أجبت بشكل صحيح عن '+score+' من '+list.length+' أسئلة'));
+    card.appendChild(sc);
+    setTimeout(function(){var fg=ring.querySelector('.fg');if(fg)fg.style.strokeDashoffset=339.3*(1-pct/100)},80);
+    if(wrong.length){
+      card.appendChild(el('span','lbl','راجع أخطاءك'));
+      var rv=el('div','review');
+      wrong.forEach(function(w){
+        var r=el('div','rv');r.appendChild(el('div','rq',w.q));
+        var a=el('div','ra');a.appendChild(el('span','you',w.you===null?'لم تجب · ':'إجابتك: '+w.you+' · '));
+        a.appendChild(el('span','rt','الصحيح: '+w.right));r.appendChild(a);rv.appendChild(r);
+      });
+      card.appendChild(rv);
+    }
+    var acts=el('div','acts');
+    var again=el('button','btn');again.type='button';again.appendChild(ico('refresh'));again.appendChild(document.createTextNode('أعد الاختبار'));
+    again.onclick=function(){quiz(shuffle(list),timed,backHash)};
+    var home=el('button','btn ghost');home.type='button';home.appendChild(document.createTextNode('العودة إلى المواد'));
+    home.onclick=function(){go(backHash)};
+    acts.appendChild(again);acts.appendChild(home);card.appendChild(acts);app.appendChild(card);
+    window.scrollTo({top:0,behavior:'smooth'});
+  }
+  window.scrollTo({top:0});
+  show();
+}
 
-        jobI.addEventListener('input', () => {
-          start.disabled = !jobI.value.trim();
-          if (jobI.value.trim()) err.classList.remove('visible');
-        });
-
-        start.addEventListener('click', async () => {
-          if (!jobI.value.trim()) { err.classList.add('visible'); return; }
-          err.classList.remove('visible');
-          card.style.display = 'block';
-          upgradeCard.style.display = 'none';
-          chat.innerHTML = '<div class="loader-box"><div class="spinner"></div> Préparation de votre simulation...</div>';
-          inpRow.style.display = 'none';
-          score.style.display = 'none';
-          restart.style.display = 'none';
-          ans = [];
-          idx = 0;
-          try {
-            const qText = await callGroq(
-              "Recruteur professionnel. Réponds uniquement en français. Génère des questions numérotées.",
-              `Génère exactement ${TOTAL} questions d'entretien pour le poste de ${jobI.value.trim()} chez ${compI.value.trim() || 'une entreprise'}.`
-            );
-            qs = qText.split('\n').filter(l => l.trim() && /\d/.test(l)).map(l => l.replace(/^\d+[\.\)]\s*/, '')).slice(0, TOTAL);
-            if (qs.length < 2) qs = ["Parlez-moi de votre parcours professionnel.", "Pourquoi ce poste vous intéresse-t-il ?", "Quelles sont vos principales forces ?", "Comment gérez-vous les situations sous pression ?"];
-            chat.innerHTML = '';
-            addBubble('consultant', `Bonjour. Simulation d'entretien pour le poste de <strong>${jobI.value.trim()}</strong>.`);
-            setTimeout(() => { addBubble('consultant', `Question 1/${qs.length} : ${qs[0]}`); inpRow.style.display = 'flex'; ansI.focus(); }, 800);
-          } catch {
-            chat.innerHTML = '<p>Erreur lors de la préparation. Veuillez réessayer.</p>';
-          }
-        });
-
-        send.addEventListener('click', async () => {
-          const a = ansI.value.trim();
-          if (!a) return;
-          addBubble('client', a);
-          ans.push({ q: qs[idx], a });
-          ansI.value = '';
-          idx++;
-          if (idx < qs.length) {
-            addBubble('consultant', `Question ${idx + 1}/${qs.length} : ${qs[idx]}`);
-          } else {
-            inpRow.style.display = 'none';
-            addBubble('consultant', 'Évaluation de vos réponses en cours...');
-            try {
-              const fb = await callGroq(
-                "Coach en entretien professionnel. Réponds en français. Structure : Titre, Analyse, Points forts, Axes d'amélioration, Score/10.",
-                `Évalue ces réponses d'entretien : ${JSON.stringify(ans)}`
-              );
-              score.innerHTML = `📊 Résultat de l'évaluation :<br><br>${fb}`;
-              score.style.display = 'block';
-            } catch {
-              score.innerHTML = 'Évaluation indisponible.';
-              score.style.display = 'block';
-            }
-            restart.style.display = 'block';
-            upgradeCard.style.display = 'block';
-            document.getElementById('ivUpgradeBtn').addEventListener('click', () => {
-              window.open(getWhatsAppLink('Simulation d\'entretien', jobI.value.trim()), '_blank');
-            });
-          }
-          chat.scrollTop = chat.scrollHeight;
-        });
-
-        ansI.addEventListener('keypress', e => { if (e.key === 'Enter') send.click(); });
-        restart.addEventListener('click', () => { card.style.display = 'none'; start.click(); });
-
-        function addBubble(type, text) {
-          const d = document.createElement('div');
-          d.style.cssText = 'padding:0.65rem 1rem;border-radius:1rem;max-width:82%;line-height:1.5;font-size:0.88rem;';
-          d.style.background = type === 'consultant' ? '#f5f4f0' : '#e8e6e0';
-          d.style.alignSelf = type === 'consultant' ? 'flex-start' : 'flex-end';
-          d.innerHTML = text;
-          chat.appendChild(d);
-          chat.scrollTop = chat.scrollHeight;
-        }
-      }
-
-      document.getElementById('brandLink').addEventListener('click', e => { e.preventDefault(); showHome(); });
-      document.getElementById('navCta').addEventListener('click', showServices);
-      document.getElementById('heroCta').addEventListener('click', showServices);
-      document.getElementById('backToHomeFromServices').addEventListener('click', showHome);
-      document.getElementById('backToServicesBtn').addEventListener('click', showServices);
-
-      renderServicesGrid();
-    })();
-  </script>
+/* ============================================================
+   6) التوجيه عبر الرابط (#)
+   ============================================================ */
+function route(){
+  back();
+  var p=location.hash.replace(/^#\/?/,'').split('/').filter(Boolean);
+  if(p.length===0)viewHome();
+  else if(p.length===1)viewSpecs(p[0]);
+  else viewHub(p[0],p[1]);
+  window.scrollTo({top:0});
+}
+window.addEventListener('hashchange',route);
+route();
+})();
+</script>
 </body>
 </html>
